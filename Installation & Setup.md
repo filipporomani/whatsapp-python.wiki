@@ -42,7 +42,7 @@ Once you've followed the above procedures you're ready to start hacking with the
 To authenticate your application, you need to specify  the ```TOKEN``` and the ```phone_number_id``` of your application. The `logger` parameter is optional and it's used to disable logging (default: `True`)
 
 ```python
->>> from whatsapp import WhatsApp
+>>> from whatsapp import WhatsApp, Message
 >>> messenger = WhatsApp('TOKEN',  phone_number_id='xxxxxxxxx', logger=True)
 ```
 
