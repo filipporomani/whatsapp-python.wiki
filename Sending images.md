@@ -1,4 +1,4 @@
-When sending media(image, video, audio, gif and document ), you can either specify a link containing  the media or specify object id, you can do this using the same method.
+When sending media(image, video, audio, gif and document ), you can either specify a link containing the media or specify object id, you can do this using the same method.
 
 By default all media methods assume you're sending link containing media but you can change this by specifying the ```link=False```.
 
