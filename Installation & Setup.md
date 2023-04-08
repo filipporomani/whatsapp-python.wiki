@@ -1,4 +1,4 @@
-## Installing from source - always up to date version
+### Installing from source - always up to date version
 Please note that this version is not stable and may contain bugs. If you want to use a stable version, please install from pip.
 
 
@@ -20,7 +20,7 @@ pip install --upgrade whatsapp-python
 pip3 install --upgrade whatsapp-python
 ```
 
-## Setting up
+### Setting up
 
 To get started using this package, you will need **TOKEN** and **TEST WHATSAPP NUMBER** (the library works either with a production phone number, if you have one) which you can get from the [Facebook Developer Portal](https://developers.facebook.com/)
 

@@ -1,4 +1,3 @@
-# Wiki
 Welcome to the whatsapp-python wiki!
 
 Here you can find the documentation for the whatsapp-python library.
