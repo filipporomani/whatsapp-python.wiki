@@ -11,6 +11,12 @@ API Reference
 
 #### Message()
 
+You can also create a message object using the `WhatsApp` class. This method doesn't require to pass the `instance` parameter.
+
+```python
+message = yourclient.create_message(args) # args are described below
+```
+
 Create a new message object.
 
 ##### Parameters
