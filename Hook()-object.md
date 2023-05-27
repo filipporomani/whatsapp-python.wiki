@@ -10,4 +10,6 @@ whatsapp.Hook(instance, host, port, verify_token, handler)
 - Host: the host to run the webhook on, String type (default: "localhost")
 - Port: the port to run the webhook on, Int type (default: 8080)
 - verify_token: the token to verify the webhook on the Facebook Dev Portal, String type (default: None)
-- handler: the handler function. You can view an example [in the examples folder](https://github.com/filipporomani/whatsapp/blob/main/examples/example_hook_handler.py).
+- handler: the handler function. 
+
+You can view an example [in the examples folder](https://github.com/filipporomani/whatsapp/blob/main/examples/example_hook_obj.py).
