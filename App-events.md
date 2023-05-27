@@ -5,7 +5,7 @@ The current supported events are:
 - on_verification, called once the app gets a verification request from Facebook
 - on_event, called every time a message arrives or a verification request is received. 
 
-All the event listeners **must** be asynchronous.
+All the event listeners **must** be asynchronous for any version > 2.9.3.
 
 To create an event listener app, you need to create a WhatsApp() instance and pass it a callback function. The callback function will be called every time an event occurs.
 
