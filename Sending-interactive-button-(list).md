@@ -1,6 +1,8 @@
 
 > Note: row button title may not exceed 20 characters otherwise your message will not be sent to the target phone.
 
+This functions sends a button to toggle a list select element. Reference: [Facebook API](https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/)
+
 ```python
 >>> messenger.send_button(
         recipient_id="255757xxxxxx",
