@@ -39,13 +39,16 @@ Once you've followed the above procedures you're ready to start using the packag
 
 ### Authentication
 
-To authenticate your application, you need to specify  the ```TOKEN``` and the ```phone_number_id``` of your application. The `logger` parameter is optional and it's used to disable logging (default: `True`)
+To authenticate your application, you need to specify  the ```TOKEN``` and the ```phone_number_id``` of your application. 
+
+The `logger` parameter is optional and it's used to disable logging (default: `True`)
+
+The `update_check` parameter is optional and it's used to disable the update checker (default - recommended: `True`)
 
 ```python
 >>> from whatsapp import WhatsApp, Message
->>> messenger = WhatsApp('TOKEN',  phone_number_id='xxxxxxxxx', logger=True)
+>>> messenger = WhatsApp('TOKEN',  phone_number_id='xxxxxxxxx', logger=True, update_check=True)
 ```
-
 Once you have authenticated your app you can start using the above mentioned feature as shown above;
 
 > It is only possible to send messages other than templates only after the target phone responds to an initial template message or sends a message first. This resets every 24 hours; after that, you need to send a template again or the message won't be delivered. Reference: <https://developers.facebook.com/community/threads/425605939396247/>
