@@ -31,11 +31,11 @@ Here are steps to follow for you to get started:
 3. Select Business >> Business
 4. It will prompt you to enter basic app informations
 5. It will ask you to add products to your app
-    a. Add WhatsApp Messenger
+    - Add WhatsApp Messenger
 6. Right there you will see a your **TOKEN** and **TEST WHATSAPP NUMBER** and its phone_number_id
 7. Lastly verify the number you will be using for testing on the **To** field.
 
-Once you've followed the above procedures you're ready to start hacking with the Wrapper.
+Once you've followed the above procedures you're ready to start using the package.
 
 ### Authentication
 
