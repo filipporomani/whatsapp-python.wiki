@@ -1,0 +1,1 @@
+If you find any issue in the docs, please [open an issue/pr and report it](https://github.com/filipporomani/whatsapp/issues)
