@@ -18,7 +18,7 @@ app = WhatsApp(token, phone_number_id, logger) # reference: Installation & setup
 async def on_message(message):
     print(message)
 
-app.run(host, port, debug, **kwargs)
+app.run(host, port, **kwargs)
 ```
 
 The on_message event is triggered on a new message in any chat. The Message object is passed as an argument to the callback function.
