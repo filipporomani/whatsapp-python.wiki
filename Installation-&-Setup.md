@@ -47,7 +47,7 @@ The `update_check` parameter is optional and it's used to disable the update che
 
 ```python
 >>> from whatsapp import WhatsApp, Message
->>> messenger = WhatsApp('TOKEN',  phone_number_id='xxxxxxxxx', logger=True, update_check=True)
+>>> messenger = WhatsApp('TOKEN',  phone_number_id='xxxxxxxxx', logger=True, update_check=True, debug=False)
 ```
 Once you have authenticated your app you can start using the above mentioned feature as shown above;
 
@@ -67,4 +67,5 @@ logging.basicConfig(
 )
 ```
 
-To disable logging, set the `logger` parameter to `False` when initializing the `WhatsApp` object.
+To disable logging, set the `logger` parameter to `False` when initializing the `WhatsApp` object. 
+To disable debug messages, set the `debug` parameter to `False` when initializing the `WhatsApp` object.
