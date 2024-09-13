@@ -12,7 +12,7 @@ To create an event listener app, you need to create a WhatsApp() instance and pa
 ```python
 from whatsapp import WhatsApp
 
-app = WhatsApp(token, phone_number_id, logger) # reference: Installation & setup
+app = WhatsApp(token, {"key": phone_number_id}, logger) # reference: Installation & setup
 
 @app.on_message
 async def on_message(message):

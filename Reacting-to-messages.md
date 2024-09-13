@@ -1,7 +1,7 @@
 Use this method to mark a previously sent text message as read.
 
 ```python
-app = WhatsApp(token, phone_number_id)
+app = WhatsApp(token, phone_number_id = {"key": "xxxxxxxxx"})
 
 
 @app.on_message
