@@ -6,5 +6,6 @@ To get the object id, you can use the ```upload_media``` method. and then use th
 >>> messenger.send_video(
         video="https://www.youtube.com/watch?v=K4TOrB7at0Y",
         recipient_id="255757xxxxxx",
+        sender=0,
     )
 ```

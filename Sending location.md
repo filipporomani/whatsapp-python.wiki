@@ -7,5 +7,6 @@ To send a location you can use the ```send_location``` method. You can specify t
         name="Singapore",
         address="Singapore",
         recipient_id="255757xxxxxx",
+        sender=0,
     )
 ```

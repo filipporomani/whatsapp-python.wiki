@@ -8,6 +8,7 @@ Here an example;
 >>> messenger.send_image(
         image="https://i.imgur.com/Fh7XVYY.jpeg",
         recipient_id="255757xxxxxx",
+        sender=0,
     )
 ```
 
@@ -23,6 +24,7 @@ Here an example;
         image=media_id,
         recipient_id="255757xxxxxx",
         link=False
+        sender=0,
     )
 ```
 

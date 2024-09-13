@@ -12,6 +12,6 @@ You can find the available components in the documentation.
 <https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-message-templates>
 
 ```python
->>> messenger.send_template("hello_world", "255757xxxxxx", components=[], lang="en_US")
+>>> messenger.send_template("hello_world", "255757xxxxxx", components=[], lang="en_US", sender=0,)
 ```
 `lang` is optional but required when sending templates in other languages.

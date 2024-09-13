@@ -6,5 +6,6 @@ To get the object id, you can use the ```upload_media``` method. and then use th
 >>> messenger.send_audio(
         audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
         recipient_id="255757xxxxxx",
+        sender=0,
     )
 ```

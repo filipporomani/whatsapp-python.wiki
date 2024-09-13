@@ -6,5 +6,6 @@ To get the object id, you can use the ```upload_media``` method. and then use th
 >>> messenger.send_document(
         document="http://www.africau.edu/images/default/sample.pdf",
         recipient_id="255757xxxxxx",
+        sender=0,
     )
 ```
