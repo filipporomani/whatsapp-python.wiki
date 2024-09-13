@@ -54,6 +54,9 @@ Starting from versions > 3.2.5 you can use different phone numbers to send messa
 When sending a message, you'll be able to choose the phone number to send the message from. Please refer to the `Sending messages` section for more information.
 Starting from versions > 3.5.0 you won't be able to init the WhatsApp object using a string as the phone_number_id parameter. You'll need to use a dictionary instead.
 
+> [!TIP]
+To use this feature you need to install the last dev version: `pip install whatsapp-python==3.3.5.dev0`
+
 Once you have authenticated your app you can start using the above mentioned feature as shown above;
 
 > It is only possible to send messages other than templates only after the target phone responds to an initial template message or sends a message first. This resets every 24 hours; after that, you need to send a template again or the message won't be delivered. Reference: <https://developers.facebook.com/community/threads/425605939396247/>
