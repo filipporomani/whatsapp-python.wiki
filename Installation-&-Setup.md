@@ -3,9 +3,9 @@ Please note that this version is not stable and may contain bugs. If you want to
 
 
 ```bash
-$ git clone https://github.com/filipporomani/whatsapp
-$ cd whatsapp
-$ python setup.py install
+git clone https://github.com/filipporomani/whatsapp
+cd whatsapp
+pip install .
 ```
 
 ## Installing from pip - stable version
