@@ -45,9 +45,13 @@ The `logger` parameter is optional and it's used to disable logging (default: `T
 
 The `update_check` parameter is optional and it's used to disable the update checker (default - recommended: `True`)
 
+The `debug` arguments enables debug logging. By default, this is set to False.
+
+The `version` argument specifies a custom version number of the Graph API. By default, the last available version is used.
+
 ```python
 >>> from whatsapp import WhatsApp, Message
->>> messenger = WhatsApp('TOKEN',  phone_number_id={"key": 'xxxxxxxxx', "key1": 'yyyyyyyyy'}, logger=True, update_check=True, debug=False)
+>>> messenger = WhatsApp('TOKEN',  phone_number_id={"key": 'xxxxxxxxx', "key1": 'yyyyyyyyy'}, logger=True, update_check=True, debug=False, version="latest")
 ```
 > [!CAUTION]  
 Starting from versions > 3.2.5 you can use different phone numbers to send messages. The phone_number_id parameter is a dictionary with the phone number as the key and the phone number id as the value.
