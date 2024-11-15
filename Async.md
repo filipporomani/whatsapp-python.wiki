@@ -31,6 +31,8 @@ The main issue with using the async version of the library is that you need to b
 
 You should send messages in a controlled way, and make sure that you're not sending too many messages at once. You should also make sure that you're handling any errors that occur when sending messages, and that you're not blocking the main thread while sending messages.
 
+Depending on the code you are building, you might also need to add a waiting time before exiting the software to allow all the tasks to complete.
+
 
 The rest of the documentation is the same as the sync version of the library, so you can refer to all the other pages! However, when trying to send messages or to query the API, you must await every method call.
 
