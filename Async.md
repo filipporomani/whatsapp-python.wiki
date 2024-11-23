@@ -11,13 +11,19 @@ import asyncio
 
 messenger =  messenger = AsyncWhatsApp('TOKEN',  phone_number_id={"key": 'xxxxxxxxx', "key1": 'yyyyyyyyy'}, logger=True, update_check=True, debug=False, version="latest")
 
-async def send_message():
-    message = AsyncMessage("Hello, world!")
-    await messenger.send_message(message)
+msg = app.create_message(to="DESTINATION_PHONE_NUMBER", content="Hello world") # the create message function is not awaited as it doesn't call any API
+
+
+
 
 async def main():
-    msg = await send_message()
+    # we send the message and the call is saved for later as .send() doesn't wait for the request to be finished.
+    msg = await msg.send()
+
+    # Arbitrary 5 second sleep time so we are sure the request is closed - a while cycle can also be used.
     await asyncio.sleep(5)
+
+    # check if the message request is closed and print the result in the terminal
     if msg.done():
         print(f"Result: {msg.result()}")
 
