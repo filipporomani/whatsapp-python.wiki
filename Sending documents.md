@@ -1,11 +1,5 @@
-To send a document, you can either specify a link containing the document or specify object id, you can do this using the same method.
-To get the object id, you can use the ```upload_media``` method. and then use the returned object id to send the document.
+> This page moved in the **4.4.0** docs refactor.
 
+Moved to [[Media#document-440-filename]].
 
-```python
->>> messenger.send_document(
-        document="http://www.africau.edu/images/default/sample.pdf",
-        recipient_id="255757xxxxxx",
-        sender=0,
-    )
-```
+Full index: [[Home]]

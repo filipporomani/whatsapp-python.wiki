@@ -1,6 +1,5 @@
-Use this method to reply to a text message.
+> This page moved in the **4.4.0** docs refactor.
 
-```python
+See [[Message#reply-contextual]].
 
-message = Message(instance=yourclient, id="MESSAGEID") # this is your message instance
-message.reply("Hello world!")
+Full index: [[Home]]

@@ -1,47 +1,59 @@
-If you want to use the async version of the library, you can use the `AsyncWhatsApp` class. This class is a different implementation of the `WhatsApp` class, and it's based on the `asyncio` library. This means that you can use the `await` keyword to call the methods of the class.
-You must also use the `AsyncMessage` class instead of the `Message` class.
+# Async
 
-The key benefit of using the async version is that you can send multiple messages at the same time without blocking the main thread - but this can also lead to some issues if you're not careful.
-
-Here's an example of how to use the async version of the library:
+Use `AsyncWhatsApp` + `AsyncMessage` when you want non-blocking Cloud API calls.
 
 ```python
-from whatsapp import AsyncWhatsApp, AsyncMessage
 import asyncio
+from whatsapp import AsyncWhatsApp
 
-messenger = AsyncWhatsApp('TOKEN',  phone_number_id={"key": 'xxxxxxxxx', "key1": 'yyyyyyyyy'}, logger=True, update_check=True, debug=False, version="latest")
+client = AsyncWhatsApp(
+    token="EAAB...",
+    phone_number_id={"main": "123456789012345"},
+    update_check=False,
+    version="v27.0",
+)
 
-msg = app.create_message(to="DESTINATION_PHONE_NUMBER", content="Hello world") # the create message function is not awaited as it doesn't call any API
-
-
-
+msg = client.create_message(to="39333…", content="Hello async")
 
 async def main():
-    # we send the message and the call is saved for later as .send() doesn't wait for the request to be finished.
-    msg = await msg.send()
+    # First await schedules the HTTP call and returns a Future
+    fut = await msg.send(sender="main")
 
-    # Arbitrary 5 second sleep time so we are sure the request is closed - a while cycle can also be used.
-    await asyncio.sleep(5)
+    while not fut.done():
+        await asyncio.sleep(0.05)
 
-    # check if the message request is closed and print the result in the terminal
-    if msg.done():
-        print(f"Result: {msg.result()}")
+    print(fut.result())
 
 asyncio.run(main())
-
 ```
 
-In this example, we define an `async` function called `send_message` that sends a message using the `AsyncWhatsApp` class. We then define a `main` function that calls the `send_message` function and waits for the message to be sent. Finally, we use the `asyncio.run` function to run the `main` function.
+## Important behavior
 
-The main issue with using the async version of the library is that you need to be careful when sending multiple messages at the same time. If you send too many messages too quickly, you may run into rate limiting issues or messages might be delivered in the wrong order. To avoid these issues, you should use the `asyncio` library to manage the sending of messages and make sure that you're not sending too many messages at once.
+1. Async send helpers **return a Future**, they do not return the JSON body directly.
+2. Always wait until `fut.done()` (or `await fut` if you hold the future) before reading `.result()`.
+3. Creating a message (`create_message`) is sync — it does not hit the network.
+4. Webhook handlers stay `async def` for both clients.
 
-You should send messages in a controlled way, and make sure that you're not sending too many messages at once. You should also make sure that you're handling any errors that occur when sending messages, and that you're not blocking the main thread while sending messages.
+## Parallel sends
 
-Depending on the code you are building, you might also need to add a waiting time before exiting the software to allow all the tasks to complete.
+You can schedule several calls, but respect Meta rate limits and ordering needs:
 
+```python
+async def blast(texts):
+    futures = []
+    for text in texts:
+        m = client.create_message(to="39333…", content=text)
+        futures.append(await m.send(sender="main"))
+    for fut in futures:
+        while not fut.done():
+            await asyncio.sleep(0.05)
+        print(fut.result())
+```
 
-The rest of the documentation is the same as the sync version of the library, so you can refer to all the other pages! However, when trying to send messages or to query the API, you must await every method call.
+## Errors
 
-If you have any questions or issues, feel free to open an issue as this is a new feature and there might be some bugs that I haven't caught yet. I'll be happy to help you out!
- 
+Because the HTTP call finishes later, parse errors with `client.handle(fut.result())` — see [Errors](Errors).
 
+## Feature parity
+
+All sync sending helpers exist on `AsyncWhatsApp` (`send_image`, `send_cta_url`, `send_location_request`, `upload_media`, …). Docs examples use the sync names; prefix with `await` and wait for the future when using async.

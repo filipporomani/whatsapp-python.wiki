@@ -1,6 +1,5 @@
-Use this method to mark a previously sent text message as read.
+> This page moved in the **4.4.0** docs refactor.
 
-```python
-msg = Message(instance=yourclient, id="MESSAGEID")
-msg.mark_as_read()
-```
+See [[Message#mark-as-read--typing-indicator-440]].
+
+Full index: [[Home]]
