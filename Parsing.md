@@ -19,6 +19,20 @@ name = client.get_name(data)
 msg_id = client.get_message_id(data)
 ```
 
+## Users with a username (BSUID)
+
+Since 5.1.0 the parsers never raise on missing fields: they return `None`. Users who adopted a username may arrive without `from` / `wa_id`, so `get_mobile` / `get_author` can be `None` for them.
+
+```python
+user_id = client.get_user_id(data)              # business-scoped user id (BSUID), or None
+username = client.get_username(data)            # username, or None
+parent_id = client.get_parent_user_id(data)     # only when parent BSUIDs are enabled
+phone_id = client.get_phone_number_id(data)     # business number that received the event
+group_id = client.get_group_id(data)            # group id for group messages, or None
+```
+
+To answer such a user, send with `recipient=` (see [Sending text](Sending-text)).
+
 ## By type
 
 | Type | Helper |
@@ -32,6 +46,8 @@ msg_id = client.get_message_id(data)
 | location | `get_location(data)` |
 | interactive | `get_interactive_response(data)` |
 | reaction | `get_reaction(data)` |
+
+All helpers return `None` when the field is missing.
 
 Inside a handler these are already hydrated on the `Message` object (`message.content`, `message.image`, `message.reaction`, …).
 

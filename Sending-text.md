@@ -35,6 +35,23 @@ client.send_custom_json(
 )
 ```
 
+## Users with a username (`recipient=`)
+
+Meta omits the phone number for users who adopted a username and expects `recipient` (their business-scoped user id, BSUID) instead of `to`. Every sender accepts keyword-only `recipient=` (and `recipient_type=`, `"individual"` by default or `"group"` with a group id as `recipient_id`). If both `recipient_id` and `recipient` are given, `recipient_id` (`to`) wins; if neither is given a `ValueError` is raised.
+
+```python
+client.send_image(
+    "https://example.com/photo.jpg",
+    recipient="BSUID_OF_USER",
+    sender="main",
+)
+client.send_template("hello_world", recipient="BSUID_OF_USER", sender="main")
+```
+
+Authentication templates must still go to a phone number (Meta error 131062). Inside a webhook handler, `message.reply()` already addresses the right user, see [Message](Message).
+
 ## Recipient format
+
+`send_custom_json` adds `messaging_product: "whatsapp"` when it is missing and never mutates your dict (see [Contacts & custom JSON](Contacts-and-custom)).
 
 Use international digits **without** `+` or spaces: `393331112222`, not `+39 333 111 2222`.

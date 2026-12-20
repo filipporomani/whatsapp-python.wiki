@@ -30,6 +30,10 @@ def on_text(message):
 | `content` | Text body when type is `text` |
 | `type` | `text`, `image`, `audio`, `video`, `document`, `location`, `interactive`, `reaction`, … |
 | `name` | Contact profile name (inbound) |
+| `user_id` | Business-scoped user id (BSUID) of the sender, or `None` |
+| `username` | Sender username, or `None` |
+| `group_id` | Group id for group messages, or `None` |
+| `phone_number_id` | Business phone number id that received the message |
 | `data` | Raw webhook payload (inbound) |
 | `image` / `video` / `audio` / `document` / `location` / `interactive` / `reaction` / `sticker` | Parsed payloads when the type matches |
 | `parsed` | Typed [`InboundMessage`](Models) view, or `None` for outbound/unparseable messages |
@@ -40,6 +44,17 @@ def on_message(message):
     parsed = message.parsed
     if parsed and parsed.text:
         print(parsed.from_, parsed.text.body)
+```
+
+## Username users and groups
+
+Users with a username may have no phone number. Replies go to their BSUID (`user_id`) automatically, and `reply` / `react` never send `to: "None"`. For group messages, replies are addressed to the `group_id` with `recipient_type="group"`. Replies are sent from the business number that received the message (`phone_number_id`), which matters when you run several numbers.
+
+For outbound messages you can pass `recipient=` to `create_message`:
+
+```python
+msg = client.create_message(recipient="BSUID_OF_USER", content="Hello")
+msg.send(sender="main")
 ```
 
 ## Send text

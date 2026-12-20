@@ -100,23 +100,38 @@ app.include_router(wa.router)
 
 Meta retries a delivery when it does not get a fast 2xx, so the same message can arrive twice. By default message ids are remembered in memory (`dedupe=True`, `dedupe_size=2048`) and duplicates are skipped. Disable with `dedupe=False`.
 
-To share state across workers/processes, pass your own store with two methods:
+To share state across workers/processes (5.1.0), use the Redis stores in `whatsapp.dedupe`. They take **your own** Redis client (the `redis` package is not a hard dependency: `pip install "whatsapp-python[redis]"`, see [Installation](Installation)).
 
 ```python
-class RedisDedupe:
-    def __init__(self, redis):
-        self.r = redis
+import redis
+from whatsapp import WhatsApp
+from whatsapp.dedupe import RedisDedupe
 
-    def begin(self, key: str) -> bool:
-        # True the first time, False if already seen
-        return bool(self.r.set(f"wa:{key}", 1, nx=True, ex=86400))
-
-    def discard(self, key: str) -> None:
-        # called when handling failed, so a retry can run
-        self.r.delete(f"wa:{key}")
-
-wa = WhatsApp(token=..., phone_number_id={...}, dedupe_store=RedisDedupe(redis_client))
+wa = WhatsApp(
+    token="YOUR_TOKEN",
+    phone_number_id={"main": "YOUR_PHONE_NUMBER_ID"},
+    verify_token="a-long-random-string",
+    dedupe_store=RedisDedupe(redis.Redis.from_url("redis://localhost:6379/0"), ttl=86400),
+)
 ```
+
+For a `redis.asyncio` client use `AsyncRedisDedupe`:
+
+```python
+import redis.asyncio as aredis
+from whatsapp.dedupe import AsyncRedisDedupe
+
+store = AsyncRedisDedupe(aredis.Redis.from_url("redis://localhost:6379/0"))
+```
+
+- Both classes take `client`, and keyword-only `prefix` (default `"whatsapp:dedupe:"`) and `ttl` in seconds (default `86400`). `begin` uses `SET key 1 NX EX ttl`.
+- **Fail open**: if Redis raises, `begin` treats the message as new (returns `True`) and only a warning is logged; a failing `discard` is also only logged. A Redis outage therefore never drops messages, but duplicates may be handled during it.
+- The webhook accepts stores whose `begin` / `discard` are sync **or** async.
+- `MemoryDedupe` (the default in-memory store) is importable from `whatsapp.dedupe` too.
+
+You can also write your own store with two methods, `begin(key) -> bool` (`True` the first time, `False` if already seen) and `discard(key)` (called when handling failed, so a retry can run). A working example is `examples/redis_dedupe.py` in the repository.
+
+Other-field events (template status, quality updates) are not de-duplicated because they have no stable id.
 
 ## Verification handler
 

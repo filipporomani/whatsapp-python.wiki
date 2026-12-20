@@ -32,7 +32,7 @@ client = WhatsApp(
 | `webhook_path` | `"/"` | Path the webhook is served on |
 | `dedupe` | `True` | Skip duplicate webhook deliveries |
 | `dedupe_size` | `2048` | Size of the in-memory dedupe store |
-| `dedupe_store` | `None` | Custom store with `begin(key)` / `discard(key)` |
+| `dedupe_store` | `None` | Custom store with `begin(key)` / `discard(key)` (sync or async), e.g. `RedisDedupe` / `AsyncRedisDedupe` from `whatsapp.dedupe` ([Webhooks](Webhooks#de-duplication)) |
 
 `app_secret` and everything after it are keyword-only. If no `app_secret` is configured a warning is logged and webhook signatures are not checked.
 
@@ -43,7 +43,24 @@ Useful attributes after init:
 | `client.LATEST` | Resolved Graph API version (e.g. `v27.0`) |
 | `client.base_url` | `https://graph.facebook.com/{version}` |
 | `client.url` | Default `{base}/{phone_number_id}/messages` |
-| `client.authorized` | `True` if the token is not rejected with HTTP 401 |
+| `client.authorized` | `False` only when the token is rejected (see below), else `True` |
+
+### `authorized`
+
+Calls `GET {base_url}/{phone_number_id}?fields=id`. It is `False` only for HTTP 401 or Graph error codes `190`, `0` and `104` (token not accepted); a 200 or any other error (e.g. a permission error) means the token itself is valid, so it is `True`. A network failure returns `False` instead of raising. The result is cached for 60 seconds.
+
+### Graph API version
+
+`version="latest"` scrapes Meta's changelog pages for the latest version (falling back to the pinned default if discovery fails). The resolver `whatsapp.graph_api.resolve_graph_api_version` normalises `"27.0"` to `"v27.0"`, but a version you pass to the client is used as given: pin it in the `v` form (`version="v27.0"`).
+
+### Retries and backoff
+
+HTTP 429 and 503 are retried up to `max_retries` times. The wait honours a valid `Retry-After` header (capped at 30 s); otherwise it is `retry_backoff * 2**attempt` seconds, with a default base of `0.5`. The base is read from a `retry_backoff` attribute on the client (non-negative number); it is not a constructor argument, so set it after creating the client:
+
+```python
+client = WhatsApp(token="YOUR_TOKEN", phone_number_id={"main": "123456789012345"})
+client.retry_backoff = 1.0
+```
 
 Create outbound messages:
 
@@ -98,7 +115,7 @@ If `sender` is omitted / unknown, the first dict value is used.
 | Area | Methods |
 | --- | --- |
 | Text / templates | `create_message`, `send_template`, `send_custom_json` |
-| Media | `send_image`, `send_video`, `send_audio`, `send_document`, `send_sticker`, `upload_media`, `query_media_url`, `download_media`, `delete_media` |
+| Media | `send_image`, `send_video`, `send_audio`, `send_document`, `send_sticker`, `upload_media`, `get_media`, `query_media_url`, `download_media`, `delete_media` |
 | Interactive | `send_button`, `send_reply_button`, `send_cta_url`, `create_button`, `send_flow`, `send_catalog_message`, `send_product`, `send_product_list`, `send_address_message`, `send_call_permission_request` |
 | Location | `send_location`, `send_location_request` |
 | Contacts | `send_contacts` |

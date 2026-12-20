@@ -1,9 +1,10 @@
-**whatsapp-python** `5.0.0`
+**whatsapp-python** `5.1.0`
 
 ### Start here
 * [Home](Home)
 * [Installation](Installation)
 * [Quickstart](Quickstart)
+* [What's new in 5.1.0](Whats-new-in-5.1.0)
 * [What's new in 5.0.0](Whats-new-in-5.0.0)
 * [What's new in 4.4.0](Whats-new-in-4.4.0)
 

@@ -30,9 +30,12 @@ Requires **Python 3.10+**.
 | --- | --- | --- |
 | `server` | `fastapi`, `uvicorn` | `wa.router`, `wa.app`, `wa.run()` |
 | `dotenv` | `python-dotenv` | loading `.env` files in the examples |
+| `redis` | `redis` | `RedisDedupe` / `AsyncRedisDedupe` in `whatsapp.dedupe` |
 | `lint` | `ruff`, `mypy`, `types-requests` | development |
 | `test` | `pytest`, `httpx`, `fastapi`, `uvicorn` | running the test suite |
 | `all` | `fastapi`, `uvicorn`, `python-dotenv` | server + dotenv |
+
+The `redis` extra only installs the client library: install it with `pip install -U "whatsapp-python[redis]"` and pass your own client to a store from `whatsapp.dedupe` (see [Webhooks](Webhooks#de-duplication)).
 
 Without the `server` extra, accessing `wa.router` / `wa.app` / `wa.run()` raises an `ImportError` telling you to install it. Sending messages never needs it.
 
