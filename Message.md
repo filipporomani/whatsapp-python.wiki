@@ -3,7 +3,7 @@
 `Message` (sync) and `AsyncMessage` (async) wrap either:
 
 - an **outbound** message you build, or
-- an **inbound** webhook payload
+- an **inbound** webhook event (one message per object)
 
 ```python
 from whatsapp import WhatsApp
@@ -15,8 +15,8 @@ msg = client.create_message(to="39333…", content="Hello")
 msg.send(sender="main")
 
 # Inbound (inside a webhook handler)
-@client.on_message
-async def on_message(message):
+@client.on_text
+def on_text(message):
     print(message.sender, message.content, message.type)
 ```
 
@@ -31,7 +31,16 @@ async def on_message(message):
 | `type` | `text`, `image`, `audio`, `video`, `document`, `location`, `interactive`, `reaction`, … |
 | `name` | Contact profile name (inbound) |
 | `data` | Raw webhook payload (inbound) |
-| `image` / `video` / `audio` / `document` / `location` / `interactive` / `reaction` / `sticker` | Typed payloads when present |
+| `image` / `video` / `audio` / `document` / `location` / `interactive` / `reaction` / `sticker` | Parsed payloads when the type matches |
+| `parsed` | Typed [`InboundMessage`](Models) view, or `None` for outbound/unparseable messages |
+
+```python
+@client.on_message
+def on_message(message):
+    parsed = message.parsed
+    if parsed and parsed.text:
+        print(parsed.from_, parsed.text.body)
+```
 
 ## Send text
 
@@ -43,9 +52,7 @@ msg.send(sender="main", preview_url=True)
 ## Reply (contextual)
 
 ```python
-@client.on_message
-async def on_message(message):
-    message.reply("Thanks — got your message.")
+message.reply("Thanks — got your message.")
 ```
 
 ## React
@@ -54,7 +61,7 @@ async def on_message(message):
 message.react("👍")
 ```
 
-## Mark as read + typing indicator (4.4.0)
+## Mark as read + typing indicator
 
 ```python
 # Blue ticks only
@@ -67,22 +74,20 @@ message.mark_as_read(typing=True)
 message.show_typing()
 ```
 
-Only use a typing indicator when you will actually reply. Meta dismisses it after your next outbound message or ~25 seconds.
+Only use a typing indicator when you will actually reply.
+
+## Errors
+
+If Meta returns an error, these methods raise a typed exception — see [Errors](Errors).
 
 ## Async equivalents
 
+`AsyncMessage` has the same methods as coroutines:
+
 ```python
-from whatsapp import AsyncWhatsApp
-import asyncio
-
-client = AsyncWhatsApp(token="…", phone_number_id={"main": "…"}, update_check=False)
-msg = client.create_message(to="39333…", content="async hi")
-
 async def main():
-    fut = await msg.send(sender="main")
-    while not fut.done():
-        await asyncio.sleep(0.05)
-    print(fut.result())
-
-asyncio.run(main())
+    msg = client.create_message(to="39333…", content="async hi")
+    print(await msg.send(sender="main"))
 ```
+
+In an async handler: `await message.reply("Hi")`, `await message.mark_as_read(typing=True)`.

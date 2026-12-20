@@ -8,12 +8,11 @@ from whatsapp import WhatsApp
 messenger = WhatsApp(
     token="EAAB...",
     phone_number_id={"main": "YOUR_PHONE_NUMBER_ID"},
-    update_check=False,
 )
 
 msg = messenger.create_message(
     to="393331112222",  # country code, no +
-    content="Hello from whatsapp-python 4.4.0!",
+    content="Hello from whatsapp-python 5.0.0!",
 )
 response = msg.send(sender="main")
 print(response)
@@ -49,15 +48,14 @@ app = WhatsApp(
     token="EAAB...",
     phone_number_id={"main": "YOUR_PHONE_NUMBER_ID"},
     verify_token="verify-me",
-    update_check=False,
 )
 
-@app.on_message
-async def handle(message):
+@app.on_text
+def handle(message):
     message.mark_as_read(typing=True)
     message.reply("Got it!")
 
-app.run(host="0.0.0.0", port=5000)
+app.run(host="0.0.0.0", port=5000)  # needs whatsapp-python[server]
 ```
 
 See [Webhooks](Webhooks) for Meta dashboard setup.

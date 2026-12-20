@@ -19,6 +19,21 @@ client.send_image(media_id, "39333…", link=False, caption="Photo", sender="mai
 
 Other helpers: `query_media_url(media_id)`, `download_media(url, mime_type, file_path="temp")`, `delete_media(media_id)`.
 
+## Download inbound media
+
+```python
+@client.on_image
+def on_image(message):
+    url = client.query_media_url(message.image["id"])
+    path = client.download_media(url, message.image["mime_type"], file_path="downloads/photo")
+    print(path)   # e.g. downloads/photo.jpeg
+```
+
+- `download_media` only accepts **https URLs on Meta-owned hosts** (`facebook.com`, `fbcdn.net`, `whatsapp.net`, `whatsapp.com`, `fbsbx.com`). Anything else raises `ValueError` and the access token is never sent.
+- Don't put an extension in `file_path`: it is derived from the MIME type (e.g. `audio/ogg; codecs=opus` → `.ogg`) and sanitised; unknown types fall back to `.bin`.
+- `upload_media` raises `FileNotFoundError` if the path is not a file. Errors from Meta raise typed exceptions ([Errors](Errors)).
+- On `AsyncWhatsApp`, `await` each of these calls.
+
 ## Image
 
 ```python
@@ -41,7 +56,7 @@ client.send_video(
 )
 ```
 
-## Audio / voice note (4.4.0)
+## Audio / voice note 
 
 ```python
 # Basic audio
@@ -57,7 +72,7 @@ client.send_audio(
 )
 ```
 
-## Document (4.4.0 `filename`)
+## Document (`filename`)
 
 ```python
 client.send_document(

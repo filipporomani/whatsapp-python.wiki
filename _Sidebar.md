@@ -1,9 +1,10 @@
-**whatsapp-python** `4.4.0`
+**whatsapp-python** `5.0.0`
 
 ### Start here
 * [Home](Home)
 * [Installation](Installation)
 * [Quickstart](Quickstart)
+* [What's new in 5.0.0](Whats-new-in-5.0.0)
 * [What's new in 4.4.0](Whats-new-in-4.4.0)
 
 ### Core
@@ -11,18 +12,20 @@
 * [Message](Message)
 * [Async](Async)
 * [Errors](Errors)
+* [Security](Security)
 
 ### Sending
 * [Text](Sending-text)
 * [Media](Media)
 * [Interactive](Interactive)
 * [Location](Location)
-* [Templates](Templates)
+* [Templates & business profile](Templates)
 * [Contacts & custom JSON](Contacts-and-custom)
 
 ### Receiving
 * [Webhooks & events](Webhooks)
 * [Parsing webhooks](Parsing)
+* [Typed models](Models)
 
 ### Archive
 * [v1.1.2 docs](v1.1.2)

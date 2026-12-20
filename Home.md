@@ -2,28 +2,34 @@
 
 Unofficial Python wrapper for the [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/).
 
-**Current version:** `4.4.0` · **Graph API:** `v27.0` (auto-discovered, with safe fallback)
+**Current version:** `5.0.0` · **Graph API:** `v27.0` (pinned by default; `version="latest"` opts into discovery)
 
 ```bash
-pip install -U whatsapp-python==4.4.0
+pip install -U "whatsapp-python[server]"
 ```
+
+The `server` extra (FastAPI + uvicorn) is only needed for the webhook server. See [Installation](Installation) for all extras and [What's new in 5.0.0](Whats-new-in-5.0.0) if you are upgrading.
 
 ## Documentation map
 
 | Section | What it covers |
 | --- | --- |
-| [Installation](Installation) | pip / source install, Meta credentials |
+| [Installation](Installation) | pip extras, source install, Meta credentials |
 | [Quickstart](Quickstart) | Send your first message in < 20 lines |
-| [Client](Client) | `WhatsApp` / `AsyncWhatsApp` options |
-| [Message](Message) | `Message` object: send, reply, react, typing |
-| [Media](Media) | Images, video, audio/voice, documents, upload |
+| [What's new in 5.0.0](Whats-new-in-5.0.0) | Breaking changes and upgrade checklist |
+| [Client](Client) | `WhatsApp` / `AsyncWhatsApp` constructor, `close()`, context managers |
+| [Message](Message) | `Message` object: send, reply, react, typing, `parsed` |
+| [Media](Media) | Images, video, audio/voice, documents, upload/download |
 | [Interactive](Interactive) | Lists, reply buttons, CTA URL |
 | [Location](Location) | Share location + request location |
-| [Templates](Templates) | Template messages |
-| [Webhooks](Webhooks) | Built-in FastAPI webhook + event handlers |
+| [Templates](Templates) | Send, list, create, delete templates; business profile |
+| [Webhooks](Webhooks) | Signature check, decorators, router, dedupe |
+| [Parsing](Parsing) | `get_*` helpers and typed parsers |
+| [Models](Models) | Typed views: `InboundMessage`, `StatusUpdate`, `SendResult`, ... |
 | [Async](Async) | Async client patterns |
-| [Errors](Errors) | Typed Graph API errors |
-| [What's new](Whats-new-in-4.4.0) | 4.4.0 changelog for docs readers |
+| [Errors](Errors) | Typed Graph API exceptions |
+| [Security](Security) | Webhook hardening, token handling, logging |
+| [What's new in 4.4.0](Whats-new-in-4.4.0) | Previous release |
 
 ## Sync vs async
 
@@ -31,10 +37,12 @@ pip install -U whatsapp-python==4.4.0
 | --- | --- | --- |
 | Client | `WhatsApp` | `AsyncWhatsApp` |
 | Message | `Message` | `AsyncMessage` |
-| HTTP | `requests` (blocking) | `aiohttp` (returns a `Future`) |
-| Errors | raised / handled in method | inspect with `app.handle(result)` |
+| HTTP | `requests` (blocking) | `aiohttp` (coroutines, one shared session) |
+| Result | `dict` | `await` the call to get the `dict` (not a future) |
+| Errors | typed exception raised | typed exception raised |
+| Cleanup | `close()` / `with` | `await aclose()` / `async with` |
 
-Most pages show the **sync** API. For async, `await` the method and wait for the returned future — see [Async](Async).
+Most pages show the **sync** API. For async, `await` the same method — see [Async](Async).
 
 ## 24-hour messaging window
 
