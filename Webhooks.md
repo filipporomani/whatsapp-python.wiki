@@ -69,6 +69,8 @@ wa.run(host="0.0.0.0", port=8000)
 
 All decorators also work as plain calls, e.g. `wa.on_message(my_func)`. The order for a message is: type handler → `on_message` → `on_event`.
 
+With `on_message(filters=...)` the first matching filtered handler replaces the type handlers, see [Filters & listeners](Filters-and-listeners). If a handler waits for the user's next message (`wait_for_reply`), create the client with `background_handlers=True` so the webhook answers 200 immediately and Meta does not retry; details in [Filters & listeners](Filters-and-listeners#background_handlers).
+
 ### One event per handler call
 
 Meta batches several messages/statuses in one delivery. The library splits each delivery into **one event per message or status**, so a handler always sees a single event, with the usual `entry[0].changes[0].value` payload shape. `on_event` payloads are one-event payloads too.

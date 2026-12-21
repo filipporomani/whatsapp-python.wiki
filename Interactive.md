@@ -101,6 +101,8 @@ client.send_flow(
 )
 ```
 
+To create, update, validate, preview and delete the Flows themselves from Python, see [Flows management](Flows-management) (5.2.0).
+
 ## Call permission request
 
 `send_call_permission_request(recipient_id, body=...)` no longer sends `header` / `footer`: Meta does not support them for call permission requests. Passing them still works but raises a `DeprecationWarning` and they are ignored.

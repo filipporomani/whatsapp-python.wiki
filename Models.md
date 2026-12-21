@@ -62,3 +62,7 @@ for t in parse_templates(wa.list_templates(status="APPROVED")):
 
 print(parse_business_profile(wa.get_business_profile()).about)
 ```
+
+## Flows
+
+`Flow`, `FlowValidationIssue` and `parse_flows` (in `whatsapp.models`) give typed access to the responses of the Flows management calls (5.2.0). See [Flows management](Flows-management#models).

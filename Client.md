@@ -32,6 +32,8 @@ client = WhatsApp(
 | `webhook_path` | `"/"` | Path the webhook is served on |
 | `dedupe` | `True` | Skip duplicate webhook deliveries |
 | `dedupe_size` | `2048` | Size of the in-memory dedupe store |
+| `background_handlers` | `False` | Answer 200 to Meta immediately and run the handlers as background tasks ([Filters & listeners](Filters-and-listeners#background_handlers)) |
+| `listener_consume` | `True` | A message that resolves a listener is not passed to the regular handlers; `False` runs them too ([Filters & listeners](Filters-and-listeners#listener_consume)) |
 | `dedupe_store` | `None` | Custom store with `begin(key)` / `discard(key)` (sync or async), e.g. `RedisDedupe` / `AsyncRedisDedupe` from `whatsapp.dedupe` ([Webhooks](Webhooks#de-duplication)) |
 
 `app_secret` and everything after it are keyword-only. If no `app_secret` is configured a warning is logged and webhook signatures are not checked.
@@ -119,6 +121,8 @@ If `sender` is omitted / unknown, the first dict value is used.
 | Interactive | `send_button`, `send_reply_button`, `send_cta_url`, `create_button`, `send_flow`, `send_catalog_message`, `send_product`, `send_product_list`, `send_address_message`, `send_call_permission_request` |
 | Location | `send_location`, `send_location_request` |
 | Contacts | `send_contacts` |
+| Flows | `create_flow`, `list_flows`, `get_flow`, `publish_flow`, … ([Flows management](Flows-management)) |
+| Listeners | `listen`, `cancel_listeners` ([Filters & listeners](Filters-and-listeners)) |
 | Management | `list_templates`, `create_template`, `delete_template`, `get_business_profile`, `update_business_profile` |
 | Webhook helpers | `is_message`, `get_message`, `get_author`, `get_reaction`, … ([Parsing](Parsing)) |
 | Server | `router`, `app`, `run`, decorators ([Webhooks](Webhooks)) |

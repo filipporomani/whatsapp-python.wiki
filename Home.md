@@ -2,13 +2,13 @@
 
 Unofficial Python wrapper for the [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/).
 
-**Current version:** `5.1.0` · **Graph API:** `v27.0` (pinned by default; `version="latest"` opts into discovery)
+**Current version:** `5.2.0` · **Graph API:** `v27.0` (pinned by default; `version="latest"` opts into discovery)
 
 ```bash
 pip install -U "whatsapp-python[server]"
 ```
 
-The `server` extra (FastAPI + uvicorn) is only needed for the webhook server. See [Installation](Installation) for all extras and [What's new in 5.1.0](Whats-new-in-5.1.0) if you are upgrading. 5.1.0 is licensed under Apache-2.0.
+The `server` extra (FastAPI + uvicorn) is only needed for the webhook server. See [Installation](Installation) for all extras and [What's new in 5.2.0](Whats-new-in-5.2.0) if you are upgrading. Since 5.1.0 the project is licensed under Apache-2.0.
 
 ## Documentation map
 
@@ -16,6 +16,7 @@ The `server` extra (FastAPI + uvicorn) is only needed for the webhook server. Se
 | --- | --- |
 | [Installation](Installation) | pip extras, source install, Meta credentials |
 | [Quickstart](Quickstart) | Send your first message in < 20 lines |
+| [What's new in 5.2.0](Whats-new-in-5.2.0) | Filters, conversation listeners, `background_handlers`, Flows management |
 | [What's new in 5.1.0](Whats-new-in-5.1.0) | Apache-2.0 license, Redis dedupe, BSUID/username users, audit fixes |
 | [What's new in 5.0.0](Whats-new-in-5.0.0) | Breaking changes and upgrade checklist |
 | [Client](Client) | `WhatsApp` / `AsyncWhatsApp` constructor, `close()`, context managers |
@@ -27,6 +28,8 @@ The `server` extra (FastAPI + uvicorn) is only needed for the webhook server. Se
 | [Webhooks](Webhooks) | Signature check, decorators, router, dedupe (memory and Redis) |
 | [Parsing](Parsing) | `get_*` helpers (incl. BSUID/username) and typed parsers |
 | [Models](Models) | Typed views: `InboundMessage`, `StatusUpdate`, `SendResult`, ... |
+| [Filters & listeners](Filters-and-listeners) | `on_message(filters=...)`, `listen` / `wait_for_reply`, `background_handlers` |
+| [Flows management](Flows-management) | Create, validate, preview, publish and delete WhatsApp Flows |
 | [Async](Async) | Async client patterns |
 | [Errors](Errors) | Typed Graph API exceptions |
 | [Security](Security) | Webhook hardening, token handling, logging |
