@@ -31,9 +31,10 @@ Requires **Python 3.10+**.
 | `server` | `fastapi`, `uvicorn` | `wa.router`, `wa.app`, `wa.run()` |
 | `dotenv` | `python-dotenv` | loading `.env` files in the examples |
 | `redis` | `redis` | `RedisDedupe` / `AsyncRedisDedupe` in `whatsapp.dedupe` |
+| `flows` | `cryptography>=42` | [Flow endpoints](Flow-endpoints) (`whatsapp.flows_endpoint`) |
 | `lint` | `ruff`, `mypy`, `types-requests` | development |
-| `test` | `pytest`, `httpx`, `fastapi`, `uvicorn` | running the test suite |
-| `all` | `fastapi`, `uvicorn`, `python-dotenv` | server + dotenv |
+| `test` | `pytest`, `pytest-cov`, `httpx`, `fastapi`, `uvicorn`, `cryptography>=42` | running the test suite |
+| `all` | `fastapi`, `uvicorn`, `python-dotenv`, `cryptography>=42` | server + dotenv + flows (does not include `redis`) |
 
 The `redis` extra only installs the client library: install it with `pip install -U "whatsapp-python[redis]"` and pass your own client to a store from `whatsapp.dedupe` (see [Webhooks](Webhooks#de-duplication)).
 
@@ -92,7 +93,7 @@ Disable library logging with `logger=False`; enable debug logs with `debug=True`
 
 ## Graph API version
 
-The client uses `v27.0` by default. Pin another version explicitly, or opt into discovery of the latest one:
+The client uses `v27.0` by default. Pin another version explicitly (`"v27.0"`, `"27.0"` and `27.0` are all normalised to `v27.0`; invalid values raise `ValueError`), or opt into discovery of the latest one:
 
 ```python
 WhatsApp(token=..., phone_number_id={...}, version="v27.0")

@@ -121,6 +121,10 @@ finally:
     wa.delete_flow(flow_id)  # only drafts can be deleted
 ```
 
+## Flow JSON builder and endpoints
+
+Since 5.3.0 you can build the Flow JSON from Python objects ([Flow builder](Flow-builder)) and answer encrypted data-exchange requests ([Flow endpoints](Flow-endpoints)).
+
 ## Not covered
 
-Building the Flow JSON from Python objects and answering encrypted Flow endpoint requests (data exchange) are not covered. `publish_flow`, `deprecate_flow` and `migrate_flows` were not run against the live API (they are irreversible); they are covered by mocked tests. See [What's new in 5.2.0](Whats-new-in-5.2.0).
+`publish_flow`, `deprecate_flow` and `migrate_flows` were not run against the live API (they are irreversible); they are covered by mocked tests. See [What's new in 5.2.0](Whats-new-in-5.2.0) and [What's new in 5.3.0](Whats-new-in-5.3.0).

@@ -24,10 +24,11 @@ client = WhatsApp(
 | `update_check` | `False` | Check PyPI for a newer version in a background thread |
 | `verify_token` | `""` | Webhook handshake token; must be non-empty for verification to succeed |
 | `debug` | `False` | Enable debug logs |
-| `version` | `"v27.0"` | Graph API version; `"latest"` opts into discovery |
+| `version` | `"v27.0"` | Graph API version; `"v27.0"`, `"27.0"` and `27.0` are normalised to `v27.0`; `"latest"` opts into discovery; invalid values raise `ValueError` |
 | `app_secret` | `None` | Meta app secret for `X-Hub-Signature-256`; falls back to `WHATSAPP_APP_SECRET` |
 | `timeout` | `30.0` | Per-request timeout in seconds |
 | `max_retries` | `2` | Retries on HTTP 429 / 503 |
+| `retry_backoff` | `0.5` | Base delay in seconds for retries (keyword-only, non-negative number; negative, non-numeric and NaN raise `ValueError`) |
 | `business_account_id` | `None` | WABA id, needed for template and profile calls |
 | `webhook_path` | `"/"` | Path the webhook is served on |
 | `dedupe` | `True` | Skip duplicate webhook deliveries |
@@ -53,15 +54,16 @@ Calls `GET {base_url}/{phone_number_id}?fields=id`. It is `False` only for HTTP 
 
 ### Graph API version
 
-`version="latest"` scrapes Meta's changelog pages for the latest version (falling back to the pinned default if discovery fails). The resolver `whatsapp.graph_api.resolve_graph_api_version` normalises `"27.0"` to `"v27.0"`, but a version you pass to the client is used as given: pin it in the `v` form (`version="v27.0"`).
+The `version` argument is normalised (since 5.3.0): `"v27.0"`, `"27.0"` and `27.0` all become `"v27.0"`, and `"latest"` is unchanged. `""`, `None`, `"abc"`, `"v"` and `"27"` (no minor part) raise `ValueError`; before 5.3.0 `""` silently used the default.
+
+`version="latest"` scrapes Meta's changelog pages for the latest version (falling back to the pinned default if discovery fails).
 
 ### Retries and backoff
 
-HTTP 429 and 503 are retried up to `max_retries` times. The wait honours a valid `Retry-After` header (capped at 30 s); otherwise it is `retry_backoff * 2**attempt` seconds, with a default base of `0.5`. The base is read from a `retry_backoff` attribute on the client (non-negative number); it is not a constructor argument, so set it after creating the client:
+HTTP 429 and 503 are retried up to `max_retries` times. The wait honours a valid `Retry-After` header (capped at 30 s); otherwise it is `retry_backoff * 2**attempt` seconds, with a default base of `0.5`. Since 5.3.0 `retry_backoff` is a keyword-only constructor option (before, it was only an attribute) and rejects negative, non-numeric and NaN values:
 
 ```python
-client = WhatsApp(token="YOUR_TOKEN", phone_number_id={"main": "123456789012345"})
-client.retry_backoff = 1.0
+client = WhatsApp(token="YOUR_TOKEN", phone_number_id={"main": "123456789012345"}, retry_backoff=1.0)
 ```
 
 Create outbound messages:
